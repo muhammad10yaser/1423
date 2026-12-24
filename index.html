@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#071522" />
+    <meta name="theme-color" content="#0d0616" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <title>ElNino — PS5 14.22 / 14.23 FontRanges native bootstrap</title>
     <link rel="stylesheet" href="styles.css" />
@@ -15,7 +15,7 @@
           <img class="project-logo" src="project-logo.png" alt="ElNino" />
           <div class="brand-copy">
             <h1>ElNino</h1>
-            <p class="creators">by <strong>BreadJS</strong>, <strong>Ascend</strong> &amp; <strong>GK1899</strong></p>
+            <p class="creators">by <strong>Yaser</strong></p>
             <p class="fw-detect" id="fw-detect" aria-live="polite" hidden>Detecting firmware…</p>
           </div>
         </div>
@@ -52,6 +52,40 @@
         &#9888; Something failed &mdash; please <strong>restart your PS5</strong> and reload this page to try again.
       </p>
     </main>
+
+    <!-- Payload picker: shown after a successful jailbreak so the user can choose
+         what to send to elfldr (127.0.0.1:9021). Hidden until main.js unhides it. -->
+    <section id="payload-picker" class="payload-picker" role="dialog" aria-modal="true"
+             aria-labelledby="picker-title" hidden>
+      <div class="picker-card">
+        <h2 id="picker-title">Jailbreak complete</h2>
+        <p class="picker-sub">Choose a payload to send to elfldr.</p>
+
+        <form id="picker-form" class="picker-form">
+          <label class="picker-option">
+            <input type="radio" name="payload" value="ksuff" checked />
+            <span class="picker-label">
+              <strong>kstuff</strong>
+              <em>Kernel patches</em>
+            </span>
+          </label>
+
+          <label class="picker-option">
+            <input type="radio" name="payload" value="shadowmount" />
+            <span class="picker-label">
+              <strong>Shadow Mount</strong>
+              <em>Mount / overlay helper</em>
+            </span>
+          </label>
+
+          <div class="picker-actions">
+            <button type="submit" class="picker-send">Send payload</button>
+          </div>
+        </form>
+
+        <p id="picker-status" class="picker-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
 
     <!-- Native bootstrap: load the modular src/ chain entry. src/main.js loads
          src/core.js (the logger that writes to #console above) and the rest of the
